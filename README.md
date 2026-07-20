@@ -1,165 +1,75 @@
-# 🖱️ Virtual Mouse 
+# Virtual Mouse Controller (Hand Gesture, OpenCV + Mediapipe)
 
-An Virtual Mouse that lets you control your computer using hand gestures. Built with **Python**, **OpenCV**, **MediaPipe**, **PyAutoGUI**, and **PyQt5**, the project provides smooth cursor movement, click and scroll gestures, and a modern desktop dashboard.
+Control your mouse cursor, clicks, and page scrolling using just your
+hands and a webcam — no extra hardware required.
 
----
+- **Right hand** → moves the cursor. Pinch thumb + index finger to click.
+- **Left hand** → move up/down to scroll the page.
 
-## ✨ Features
+Built with low latency in mind: threaded camera capture (always
+processes the newest frame, never a stale queued one), zero artificial
+delay on mouse calls, and light smoothing tuned to kill jitter without
+adding a noticeable lag between your hand and the cursor.
 
-- 🖱️ Cursor control using your index finger
-- 👆 Pinch gesture for left-click
-- 📜 Scroll using your left hand
-- 🎥 Real-time hand tracking with MediaPipe
-- ⚡ Smooth and responsive cursor movement
-- 🖥️ Modern PyQt5 Dashboard
-- 📷 Live camera preview
-- 📊 Real-time gesture detection
-- 🎯 Easy-to-use interface
-- 🔧 Customizable settings
+## Demo
 
----
+Run the script, show your webcam your right hand, and move your index
+finger around the screen. Pinch to click. Show your left hand and move
+it up or down to scroll.
 
-## 🛠️ Tech Stack
+## Requirements
 
-- Python 3.10+
-- OpenCV
-- MediaPipe
-- PyAutoGUI
-- NumPy
-- PyQt5
+- Python 3.8+
+- A webcam
+- Windows, macOS, or Linux
 
----
-
-## 📁 Project Structure
-
-```text
-VirtualGameController/
-│
-├── main.py                    # Application entry point
-├── ui.py                      # PyQt5 dashboard
-├── hand_mouse_controller.py   # Hand tracking & mouse control
-├── controller_thread.py       # Background processing
-├── requirements.txt           # Required packages
-├── README.md                  # Project documentation
-└── dark.qss                   # Optional stylesheet
-```
-
----
-
-## 🚀 Installation
-
-### 1. Clone the repository
+## Installation
 
 ```bash
-git clone https://github.com/Aryan-afk0007/VirtualGameController.git
-```
-
-### 2. Open the project
-
-```bash
-cd VirtualGameController
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### 4. Activate the virtual environment
-
-**Windows**
-
-```bash
-.venv\Scripts\activate
-```
-
-### 5. Install dependencies
-
-```bash
+git clone <your-repo-url>
+cd <your-repo-folder>
 pip install -r requirements.txt
 ```
 
----
-
-## ▶️ Run the Project
-
-Start the application using:
+## Usage
 
 ```bash
-python main.py
+python hand_mouse_controller.py
 ```
 
-> **Note:** `main.py` launches the complete PyQt5 dashboard and initializes the hand-tracking controller.
+- Press **q** in the preview window to quit.
+- A preview window shows the camera feed, hand landmarks, and current FPS.
 
----
+## Configuration
 
-## ✋ Hand Gestures
+All tunable settings live at the top of `hand_mouse_controller.py`:
 
-| Gesture | Action |
-|---------|--------|
-| Right Hand Index Finger | Move Cursor |
-| Right Hand Thumb + Index Pinch | Left Click |
-| Left Hand Move Up | Scroll Up |
-| Left Hand Move Down | Scroll Down |
+| Setting | Description |
+|---|---|
+| `CAM_INDEX` | Which webcam to use (0 = default) |
+| `CAM_WIDTH`, `CAM_HEIGHT` | Camera resolution — lower is faster |
+| `FRAME_REDUCTION` | Margin inside the camera view that maps to the full screen |
+| `SMOOTHENING` | Cursor smoothing — higher is smoother but slightly more lag |
+| `CLICK_DISTANCE_PX` | Thumb–index pixel distance that triggers a click |
+| `CLICK_COOLDOWN` | Minimum seconds between clicks |
+| `CURSOR_HAND` / `SCROLL_HAND` | Which hand controls the cursor vs. scrolling |
+| `SCROLL_SENSITIVITY` | How much a hand movement scrolls |
+| `SCROLL_DEADZONE_PX` | Ignore tiny movement below this to prevent drift |
+| `SCROLL_MAX_STEP` | Clamp on scroll amount per frame |
+| `SCROLL_INVERT` | Flip scroll direction if it feels backwards |
+| `SHOW_PREVIEW` | Set `False` to disable the camera preview window |
 
----
+> **Note:** Mediapipe's left/right hand labelling can occasionally come
+> out mirrored depending on your camera setup. If cursor and scroll
+> hands feel swapped, just swap the `CURSOR_HAND` / `SCROLL_HAND` values.
 
-## 📸 Dashboard Features
+## How it avoids lag
 
-- Live Camera Feed
-- Camera Status
-- Hand Detection Status
-- Current Gesture
-- FPS Counter
-- Click Counter
-- Scroll Counter
-- Cursor Speed Control
-- Smoothness Control
-- Start / Pause / Stop Buttons
+- Camera capture runs in its own thread and always serves the most
+  recent frame only — old frames are dropped rather than queued.
+- `pyautogui.PAUSE` is set to `0` (the default `0.1s` delay after every
+  mouse call is the most common cause of visible cursor lag).
+- Mediapipe runs at `model_complexity=0`, the fastest hand-tracking model.
+- Scrolling uses raw per-frame movement deltas rather than smoothed
+  values, so it responds immediately.
 
----
-
-## 📦 Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 💡 Tips
-
-- Use the project in a well-lit environment.
-- Keep your hands inside the camera frame.
-- Make sure your webcam is connected.
-- Avoid fast hand movements for better accuracy.
-
----
-
-## 🚀 Future Improvements
-
-- Right Click Gesture
-- Drag & Drop Gesture
-- Volume Control
-- Brightness Control
-- Screenshot Gesture
-- Voice Commands
-- Multi-Monitor Support
-- Custom Gesture Training
-
----
-
-## 👨‍💻 Author
-
-**Aryan Mane**
-
-🎓 Diploma in Computer Engineering
-
-GitHub: https://github.com/Aryan-afk0007
-
----
-
-## ⭐ Support
-
-If you found this project useful, please consider giving it a ⭐ on GitHub. It helps others discover the project and motivates future improvements.
