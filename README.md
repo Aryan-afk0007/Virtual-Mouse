@@ -1,4 +1,4 @@
-# 🖱️ AI Virtual Mouse Pro
+# 🖱️ Virtual Mouse 
 
 An Virtual Mouse that lets you control your computer using hand gestures. Built with **Python**, **OpenCV**, **MediaPipe**, **PyAutoGUI**, and **PyQt5**, the project provides smooth cursor movement, click and scroll gestures, and a modern desktop dashboard.
 
